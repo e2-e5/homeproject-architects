@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>InSales preview — architects v3 fragment</title>
+<style>body{margin:0;font-family:-apple-system,sans-serif;background:#fff}.sim-header{background:#222;color:#fff;padding:16px 40px;font-size:14px;font-weight:600;display:flex;justify-content:space-between;align-items:center}.sim-footer{background:#f7f7f7;color:#767676;padding:32px 40px;font-size:13px;border-top:1px solid #e6e6e6;text-align:center}.sim-note{background:#fef3c7;color:#78350f;padding:10px 40px;font-size:12px;border-bottom:1px solid #fde68a}</style>
+</head>
+<body>
+<div class="sim-note">↓ Имитация InSales-обёртки. Между шапкой и подвалом — вставленный фрагмент v3.</div>
+<div class="sim-header"><span>homeproject.online (мок-шапка темы)</span><span>корзина · вход</span></div>
+<div id="mount"></div>
+<div class="sim-footer">© 2026 Home Project (мок-подвал темы)</div>
+<script>
+fetch('architects-v3-fragment.html').then(r=>r.text()).then(t=>{
+  const m = document.getElementById('mount');
+  m.innerHTML = t;
+  m.querySelectorAll('script').forEach(s=>{
+    const ns=document.createElement('script');
+    [...s.attributes].forEach(a=>ns.setAttribute(a.name,a.value));
+    ns.textContent=s.textContent;
+    s.replaceWith(ns);
+  });
+});
+</script>
+</body>
+</html>

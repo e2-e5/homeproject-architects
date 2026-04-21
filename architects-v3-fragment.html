@@ -1,0 +1,538 @@
+<!--
+  Home Project — страница «Для архитекторов и дизайнеров» (v3)
+  Фрагмент для вставки в InSales (admin → страница → HTML-режим).
+  Все CSS-классы заскоплены префиксом 'hp-v3-', чтобы не сломать тему.
+  Шрифт Montserrat подключается локально — если тема уже его грузит,
+  строчку <link ...> можно удалить.
+  Картинки hero и case берутся с Unsplash — для прода загрузить в
+  InSales Файлы и заменить URL.
+-->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#222;--text:#333;--muted:#474747;--subtle:#767676;
+  --paper:#fff;--stone:#f7f7f7;--stone-deep:#efeee9;
+  --line:#e6e6e6;--line-dark:#c9c9c9;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Montserrat,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);background:var(--paper);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.hp-v3-page{max-width:1440px;margin:0 auto}
+.hp-v3-container{max-width:1440px;margin:0 auto;padding:0 48px}
+.hp-v3-eyebrow{font-size:13px;font-weight:700;letter-spacing:2px;color:var(--subtle);text-transform:uppercase}
+
+/* NAV */
+.hp-v3-nav{display:flex;align-items:center;justify-content:space-between;padding:22px 48px;border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:50}
+.hp-v3-logo{font-size:20px;font-weight:700;letter-spacing:-0.5px;color:var(--ink)}
+.hp-v3-nav-links{display:flex;gap:36px;align-items:center}
+.hp-v3-nav-links a{font-size:14px;font-weight:500;color:var(--muted);transition:color .15s}
+.hp-v3-nav-links a:hover{color:var(--ink)}
+.hp-v3-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;transition:all .15s;border:none}
+.hp-v3-btn-primary{background:var(--ink);color:var(--paper)}
+.hp-v3-btn-primary:hover{background:#000;color:var(--paper)}
+.hp-v3-btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line-dark)}
+.hp-v3-btn-ghost:hover{background:var(--stone)}
+.hp-v3-btn-big{padding:18px 28px;font-size:16px}
+.hp-v3-btn svg{width:18px;height:18px}
+
+/* HERO */
+.hp-v3-hero{display:grid;grid-template-columns:1fr 600px;gap:64px;padding:88px 48px;align-items:stretch}
+.hp-v3-hero-left{display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+.hp-v3-hero-top{display:flex;flex-direction:column;gap:36px}
+.hp-v3-hero h1{font-size:72px;font-weight:700;letter-spacing:-2.5px;line-height:1;color:var(--ink)}
+.hp-v3-hero-lead{font-size:20px;font-weight:400;line-height:1.55;color:var(--text);max-width:620px}
+.hp-v3-hero-cta{display:flex;gap:14px;align-items:center}
+.hp-v3-hero-right{display:flex;flex-direction:column;gap:20px;height:560px}
+.hp-v3-hero-img{flex:1;border-radius:6px;background:var(--stone) center/cover;display:flex;align-items:flex-end;padding:24px;position:relative;overflow:hidden;background-image:url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1600&auto=format&fit=crop');background-size:cover;background-position:center}
+.hp-v3-hero-tag{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.92);font-size:13px;font-weight:600;color:var(--ink);backdrop-filter:blur(6px)}
+.hp-v3-hero-tag svg{width:14px;height:14px}
+.hp-v3-hero-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;padding-top:20px;border-top:1px solid var(--line)}
+.hp-v3-stat-num{font-size:56px;font-weight:700;letter-spacing:-2px;line-height:1;color:var(--ink);margin-bottom:6px}
+.hp-v3-stat-label{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--subtle);text-transform:uppercase}
+
+/* SECTION */
+.hp-v3-section{padding:120px 48px}
+.hp-v3-section-stone{background:var(--stone)}
+.hp-v3-section-head{display:grid;grid-template-columns:1fr 380px;gap:64px;align-items:end;margin-bottom:72px}
+.hp-v3-section-head h2{font-size:52px;font-weight:700;letter-spacing:-1.5px;line-height:1.1;color:var(--ink);margin-top:24px}
+.hp-v3-section-head p{font-size:16px;font-weight:400;line-height:1.6;color:var(--text);padding:40px 0 0}
+
+/* WHY GRID */
+.hp-v3-why-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.hp-v3-why-card{background:var(--paper);padding:36px 32px;min-height:340px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.hp-v3-why-num{font-size:48px;font-weight:700;letter-spacing:-1.5px;line-height:1;color:var(--ink)}
+.hp-v3-why-card h3{font-size:26px;font-weight:700;letter-spacing:-0.5px;line-height:1.15;color:var(--ink);margin-bottom:12px}
+.hp-v3-why-card p{font-size:15px;line-height:1.6;color:var(--text)}
+
+/* BRANDS */
+.hp-v3-brands-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.hp-v3-brand-card{background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;height:260px;transition:border-color .15s,transform .15s}
+.hp-v3-brand-card:hover{border-color:var(--line-dark);transform:translateY(-2px)}
+.hp-v3-brand-logo{flex:1;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--paper)}
+.hp-v3-brand-logo-text{color:var(--ink)}
+.hp-v3-brand-meta{height:64px;padding:0 20px;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:space-between}
+.hp-v3-brand-meta-name{font-size:14px;font-weight:700}
+.hp-v3-brand-meta-segment{font-size:11px;font-weight:600;letter-spacing:1.2px;color:#bdbdbd}
+/* Brand hp-v3-logo typographic variants */
+.hp-v3-logo-kuppersbusch{font-size:32px;font-weight:700;letter-spacing:-1px}
+.hp-v3-logo-vzug{font-size:48px;font-weight:800;letter-spacing:-1.5px}
+.hp-v3-logo-bora{font-size:52px;font-weight:800;letter-spacing:-0.5px}
+.hp-v3-logo-fhiaba{font-size:44px;font-weight:600;font-style:italic;letter-spacing:-0.5px}
+.hp-v3-logo-graude{font-size:44px;font-weight:800;letter-spacing:2px}
+.hp-v3-logo-ilve{font-size:56px;font-weight:900;letter-spacing:2px}
+.hp-v3-logo-schulthess{font-size:32px;font-weight:500;letter-spacing:1px}
+.hp-v3-logo-sks{font-size:60px;font-weight:900;letter-spacing:-0.5px}
+
+/* PROCESS */
+.hp-v3-process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.hp-v3-process-card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:36px 32px;min-height:320px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.hp-v3-process-card.hp-v3-is-dark{background:var(--ink);border-color:var(--ink)}
+.hp-v3-process-card.hp-v3-is-dark .hp-v3-process-num,.hp-v3-process-card.hp-v3-is-dark h3{color:var(--paper)}
+.hp-v3-process-card.hp-v3-is-dark p{color:#bdbdbd}
+.hp-v3-process-card.hp-v3-is-dark svg{color:var(--paper)}
+.hp-v3-process-head{display:flex;justify-content:space-between;align-items:center}
+.hp-v3-process-num{font-size:56px;font-weight:700;letter-spacing:-1.5px;color:var(--ink);line-height:1}
+.hp-v3-process-head svg{width:28px;height:28px;color:var(--ink)}
+.hp-v3-process-card h3{font-size:22px;font-weight:700;letter-spacing:-0.3px;color:var(--ink);margin-bottom:12px}
+.hp-v3-process-card p{font-size:14px;line-height:1.6;color:var(--text)}
+
+/* CASE STUDY */
+.hp-v3-case-head{margin-bottom:64px}
+.hp-v3-case-head h2{font-size:52px;font-weight:700;letter-spacing:-1.5px;line-height:1.1;color:var(--ink);margin-top:24px}
+.hp-v3-case-head h2 .hp-v3-muted{color:var(--subtle);display:block}
+.hp-v3-case-compare{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:48px}
+.hp-v3-case-col{padding:48px 48px 48px 0;display:flex;flex-direction:column;gap:24px}
+.hp-v3-case-col:last-child{padding:48px 0 48px 48px;border-left:1px solid var(--line)}
+.hp-v3-case-col-head{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase}
+.hp-v3-case-col.hp-v3-before .hp-v3-case-col-head{color:var(--subtle)}
+.hp-v3-case-col.hp-v3-after .hp-v3-case-col-head{color:var(--ink)}
+.hp-v3-case-col-head svg{width:22px;height:22px}
+.hp-v3-case-col h3{font-size:30px;font-weight:700;letter-spacing:-0.5px;line-height:1.1}
+.hp-v3-case-col.hp-v3-before h3{color:var(--text)}
+.hp-v3-case-col.hp-v3-after h3{color:var(--ink)}
+.hp-v3-case-col p{font-size:15px;line-height:1.65}
+.hp-v3-case-col.hp-v3-before p{color:var(--muted)}
+.hp-v3-case-col.hp-v3-after p{color:var(--text)}
+.hp-v3-case-stats{display:flex;gap:24px;padding-top:16px}
+.hp-v3-case-stat{display:flex;flex-direction:column;gap:4px}
+.hp-v3-case-stat-val{font-size:22px;font-weight:700;color:var(--ink)}
+.hp-v3-case-stat-lbl{font-size:12px;font-weight:500;color:var(--subtle)}
+.hp-v3-case-img{height:520px;border-radius:6px;overflow:hidden;background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&auto=format&fit=crop');background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:flex-end;padding:32px;position:relative}
+.hp-v3-case-img::hp-v3-before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.5));pointer-events:none}
+.hp-v3-case-img-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;position:relative;z-index:1}
+.hp-v3-case-quote{max-width:580px;padding:24px 28px;background:rgba(255,255,255,.94);border-radius:6px;backdrop-filter:blur(6px)}
+.hp-v3-case-quote p{font-size:16px;font-weight:500;line-height:1.5;color:var(--ink);margin-bottom:12px}
+.hp-v3-case-quote-author{font-size:11px;font-weight:700;letter-spacing:1.3px;color:var(--muted)}
+.hp-v3-case-meta{padding:16px 20px;background:var(--ink);color:var(--paper);border-radius:6px}
+.hp-v3-case-meta-title{font-size:13px;font-weight:600;margin-bottom:4px}
+.hp-v3-case-meta-sub{font-size:10px;font-weight:700;letter-spacing:1.3px;color:#bdbdbd}
+
+/* DARK CALLOUT */
+.hp-v3-dark-wrap{padding:120px 48px}
+.hp-v3-dark-card{display:grid;grid-template-columns:1fr 360px;gap:64px;padding:88px 72px;background:var(--ink);color:var(--paper);border-radius:6px;align-items:end}
+.hp-v3-dark-card .hp-v3-eyebrow{color:var(--subtle)}
+.hp-v3-dark-card h2{font-size:56px;font-weight:700;letter-spacing:-1.8px;line-height:1.05;color:var(--paper);margin-top:28px}
+.hp-v3-dark-card p{font-size:18px;font-weight:400;line-height:1.6;color:#bdbdbd;margin-top:16px}
+.hp-v3-dark-big{font-size:140px;font-weight:700;letter-spacing:-5px;line-height:1;color:var(--paper);margin-bottom:20px}
+.hp-v3-dark-big-label{font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--subtle);line-height:1.5}
+
+/* STUDIOS */
+.hp-v3-studios-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.hp-v3-studio-card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:56px;display:flex;flex-direction:column;gap:36px}
+.hp-v3-studio-head{display:flex;justify-content:space-between;align-items:center}
+.hp-v3-studio-eyebrow{font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--subtle)}
+.hp-v3-studio-head svg{width:32px;height:32px;color:var(--ink)}
+.hp-v3-studio-card h3{font-size:32px;font-weight:700;letter-spacing:-0.6px;line-height:1.15;color:var(--ink)}
+.hp-v3-studio-card p{font-size:16px;line-height:1.6;color:var(--text)}
+
+/* FAQ */
+.hp-v3-faq-list{border-top:1px solid var(--line)}
+.hp-v3-faq-item{border-bottom:1px solid var(--line)}
+.hp-v3-faq-q{display:flex;justify-content:space-between;align-items:center;padding:32px 0;gap:24px;cursor:pointer;user-select:none}
+.hp-v3-faq-q h3{font-size:20px;font-weight:600;color:var(--ink);flex:1;transition:color .15s}
+.hp-v3-faq-q:hover h3{color:var(--muted)}
+.hp-v3-faq-sign{width:40px;height:40px;border-radius:999px;background:var(--stone);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.hp-v3-faq-sign svg{width:16px;height:16px;color:var(--ink);transition:transform .2s}
+.hp-v3-faq-item.hp-v3-open .hp-v3-faq-sign{background:var(--ink)}
+.hp-v3-faq-item.hp-v3-open .hp-v3-faq-sign svg{color:var(--paper);transform:rotate(45deg)}
+.hp-v3-faq-a{max-height:0;overflow:hidden;transition:max-height .3s;color:var(--text);font-size:16px;line-height:1.65}
+.hp-v3-faq-item.hp-v3-open .hp-v3-faq-a{max-height:400px;padding-bottom:32px}
+
+/* FINAL CTA */
+.hp-v3-final-cta{padding:80px 48px 120px}
+.hp-v3-cta-card{display:grid;grid-template-columns:1fr 360px;gap:80px;padding:96px 80px;background:var(--ink);color:var(--paper);border-radius:6px;align-items:center}
+.hp-v3-cta-card .hp-v3-eyebrow{color:var(--subtle)}
+.hp-v3-cta-card h2{font-size:68px;font-weight:700;letter-spacing:-2px;line-height:1.02;color:var(--paper);margin-top:32px}
+.hp-v3-cta-card h2 + p{font-size:18px;color:#bdbdbd;margin-top:24px;line-height:1.55;max-width:560px}
+.hp-v3-cta-btns{display:flex;gap:14px;margin-top:40px}
+.hp-v3-cta-btns .hp-v3-btn-primary{background:var(--paper);color:var(--ink)}
+.hp-v3-cta-btns .hp-v3-btn-primary:hover{background:var(--stone)}
+.hp-v3-cta-btns .hp-v3-btn-ghost{background:transparent;color:var(--paper);border-color:#444}
+.hp-v3-cta-btns .hp-v3-btn-ghost:hover{border-color:#888;color:var(--paper)}
+.hp-v3-cta-contacts{border-top:1px solid #333;border-bottom:1px solid #333}
+.hp-v3-cta-contact{padding:22px 0;border-bottom:1px solid #333;display:flex;flex-direction:column;gap:6px}
+.hp-v3-cta-contact:last-child{border-bottom:none}
+.hp-v3-cta-contact-label{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--subtle);text-transform:uppercase}
+.hp-v3-cta-contact-value{font-size:22px;font-weight:600;color:var(--paper)}
+.hp-v3-cta-contact-value.hp-v3-sm{font-size:18px}
+
+/* FOOTER */
+.hp-v3-footer{display:flex;justify-content:space-between;align-items:center;padding:48px;background:var(--stone);border-top:1px solid var(--line);gap:32px;flex-wrap:wrap}
+.hp-v3-footer-left{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.hp-v3-footer-brand{font-size:18px;font-weight:700;color:var(--ink)}
+.hp-v3-footer-copy{font-size:14px;color:var(--muted)}
+.hp-v3-footer-right{display:flex;gap:28px;align-items:center}
+.hp-v3-footer-right a{font-size:14px;font-weight:500;color:var(--muted)}
+.hp-v3-footer-right a:last-child{font-weight:700;color:var(--ink)}
+
+@media(max-width:1024px){
+  .hp-v3-hero{grid-template-columns:1fr;padding:64px 32px}
+  .hp-v3-hero-right{height:auto}
+  .hp-v3-hero-img{min-height:400px}
+  .hp-v3-hero h1{font-size:52px}
+  .hp-v3-section,.hp-v3-dark-wrap,.hp-v3-final-cta{padding-left:32px;padding-right:32px}
+  .hp-v3-section-head{grid-template-columns:1fr;gap:24px;margin-bottom:48px}
+  .hp-v3-section-head h2{font-size:40px}
+  .hp-v3-why-grid{grid-template-columns:1fr 1fr}
+  .hp-v3-brands-grid{grid-template-columns:1fr 1fr}
+  .hp-v3-process-grid{grid-template-columns:1fr 1fr}
+  .hp-v3-case-compare{grid-template-columns:1fr}
+  .hp-v3-case-col,.hp-v3-case-col:last-child{padding:32px 0;border-left:none;border-bottom:1px solid var(--line)}
+  .hp-v3-dark-card,.hp-v3-cta-card{grid-template-columns:1fr;gap:48px;padding:48px}
+  .hp-v3-studios-grid{grid-template-columns:1fr}
+  .hp-v3-nav-links{display:none}
+}
+@media(max-width:640px){
+  .hp-v3-hero h1{font-size:38px}
+  .hp-v3-section-head h2{font-size:30px}
+  .hp-v3-why-grid,.hp-v3-brands-grid,.hp-v3-process-grid{grid-template-columns:1fr}
+  .hp-v3-dark-card h2,.hp-v3-cta-card h2{font-size:40px}
+  .hp-v3-dark-big{font-size:100px}
+  .hp-v3-case-head h2{font-size:32px}
+  .hp-v3-footer{padding:32px 20px;flex-direction:column;align-items:flex-start;gap:20px}
+  .hp-v3-footer-right{flex-wrap:wrap;gap:16px}
+}
+</style>
+<div class="hp-v3-page">
+
+<!-- NAV -->
+<hp-v3-nav class="hp-v3-nav">
+  <div class="hp-v3-logo">Home Project</div>
+  <div class="hp-v3-nav-links">
+    <a href="#why">Преимущества</a>
+    <a href="#brands">Бренды</a>
+    <a href="#process">Процесс</a>
+    <a href="#case">Кейс</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <a href="#cta" class="hp-v3-btn hp-v3-btn-primary">Стать партнёром</a>
+</hp-v3-nav>
+
+<!-- HERO -->
+<hp-v3-section class="hp-v3-hero">
+  <div class="hp-v3-hero-left">
+    <div class="hp-v3-hero-top">
+      <div class="hp-v3-eyebrow">Партнёрская программа для архитекторов и дизайнеров</div>
+      <h1>Премиальная техника<br>для ваших проектов.</h1>
+      <p class="hp-v3-hero-lead">Все премиальные европейские бренды бытовой техники — в одном месте. Быстрые КП, прозрачные выплаты, экспертная поддержка от спецификации до доставки.</p>
+    </div>
+    <div class="hp-v3-hero-cta">
+      <a href="#cta" class="hp-v3-btn hp-v3-btn-primary hp-v3-btn-big">Стать партнёром
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#case" class="hp-v3-btn hp-v3-btn-ghost hp-v3-btn-big">Посмотреть кейс</a>
+    </div>
+  </div>
+  <div class="hp-v3-hero-right">
+    <div class="hp-v3-hero-img">
+      <span class="hp-v3-hero-tag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.586 7.586M11 11a2 2 0 100-4 2 2 0 000 4z"/></svg>
+        Из спецификации дизайнера — в установленную кухню
+      </span>
+    </div>
+    <div class="hp-v3-hero-stats">
+      <div>
+        <div class="hp-v3-stat-num">8</div>
+        <div class="hp-v3-stat-label">Премиум-брендов</div>
+      </div>
+      <div>
+        <div class="hp-v3-stat-num">2 367</div>
+        <div class="hp-v3-stat-label">Моделей на складе</div>
+      </div>
+      <div>
+        <div class="hp-v3-stat-num">24/7</div>
+        <div class="hp-v3-stat-label">Эксперт-поддержка</div>
+      </div>
+    </div>
+  </div>
+</hp-v3-section>
+
+<!-- WHY -->
+<hp-v3-section class="hp-v3-section hp-v3-section-stone" id="why">
+  <div class="hp-v3-container" style="padding:0">
+    <div class="hp-v3-section-head">
+      <div>
+        <div class="hp-v3-eyebrow">№ 01  Преимущества</div>
+        <h2>Почему дизайнеры и<br>архитекторы выбирают нас</h2>
+      </div>
+      <p>Шесть проблем работы с премиум-поставщиками. Мы их решили — чтобы вы занимались проектом, а не логистикой, согласованиями и координацией трёх контрактов.</p>
+    </div>
+    <div class="hp-v3-why-grid">
+      <div class="hp-v3-why-card"><div class="hp-v3-why-num">01</div><div><h3>КП за минуты</h3><p>Коммерческое предложение с наличием, сроками и ценовыми вариантами — без ожидания ответа менеджера.</p></div></div>
+      <div class="hp-v3-why-card"><div class="hp-v3-why-num">02</div><div><h3>Прозрачные выплаты</h3><p>Вознаграждение видно в личном кабинете. Быстрая выплата после исполнения. Никаких задержек и переговоров.</p></div></div>
+      <div class="hp-v3-why-card"><div class="hp-v3-why-num">03</div><div><h3>Один партнёр — вся техника</h3><p>Не нужно обходить 3 компании. Все бренды — духовка, варочная, вытяжка, холодильник, стирка — в одной заявке.</p></div></div>
+      <div class="hp-v3-why-card"><div class="hp-v3-why-num">04</div><div><h3>Автоподбор альтернатив</h3><p>Нет на складе? Предложим аналог из другого бренда со сравнением характеристик и ценовой разницей.</p></div></div>
+      <div class="hp-v3-why-card"><div class="hp-v3-why-num">05</div><div><h3>Обучение и поддержка</h3><p>Технические консультации, схемы встраивания, сравнение моделей — оперативно и по делу, от инженеров.</p></div></div>
+      <div class="hp-v3-why-card"><div class="hp-v3-why-num">06</div><div><h3>Все акции брендов</h3><p>Спецпредложения, которые другие дилеры не видят — эксклюзивный доступ к акциям поставщиков.</p></div></div>
+    </div>
+  </div>
+</hp-v3-section>
+
+<!-- BRANDS -->
+<hp-v3-section class="hp-v3-section" id="brands">
+  <div class="hp-v3-container" style="padding:0">
+    <div class="hp-v3-section-head">
+      <div>
+        <div class="hp-v3-eyebrow">№ 02  Портфель</div>
+        <h2>Восемь брендов<br>со всей Европы</h2>
+      </div>
+      <p>Полная комплектация: духовки, варочные, вытяжки, холодильники, стирка, сушка, кофемашины. От ultra-luxury до premium-essential.</p>
+    </div>
+    <div class="hp-v3-brands-grid">
+      <div class="hp-v3-brand-card"><div class="hp-v3-brand-logo"><span class="hp-v3-brand-logo-text hp-v3-logo-kuppersbusch">Küppersbusch</span></div><div class="hp-v3-brand-meta"><span class="hp-v3-brand-meta-name">Küppersbusch</span><span class="hp-v3-brand-meta-segment">DE · ULTRA</span></div></div>
+      <div class="hp-v3-brand-card"><div class="hp-v3-brand-logo"><span class="hp-v3-brand-logo-text hp-v3-logo-vzug">V-ZUG</span></div><div class="hp-v3-brand-meta"><span class="hp-v3-brand-meta-name">V-ZUG</span><span class="hp-v3-brand-meta-segment">CH · ULTRA</span></div></div>
+      <div class="hp-v3-brand-card"><div class="hp-v3-brand-logo"><span class="hp-v3-brand-logo-text hp-v3-logo-bora">BORA</span></div><div class="hp-v3-brand-meta"><span class="hp-v3-brand-meta-name">BORA</span><span class="hp-v3-brand-meta-segment">AT · PREMIUM</span></div></div>
+      <div class="hp-v3-brand-card"><div class="hp-v3-brand-logo"><span class="hp-v3-brand-logo-text hp-v3-logo-fhiaba">Fhiaba</span></div><div class="hp-v3-brand-meta"><span class="hp-v3-brand-meta-name">Fhiaba</span><span class="hp-v3-brand-meta-segment">IT · ULTRA</span></div></div>
+      <div class="hp-v3-brand-card"><div class="hp-v3-brand-logo"><span class="hp-v3-brand-logo-text hp-v3-logo-graude">GRAUDE</span></div><div class="hp-v3-brand-meta"><span class="hp-v3-brand-meta-name">GRAUDE</span><span class="hp-v3-brand-meta-segment">DE · ESSENTIAL</span></div></div>
+      <div class="hp-v3-brand-card"><div class="hp-v3-brand-logo"><span class="hp-v3-brand-logo-text hp-v3-logo-ilve">ILVE</span></div><div class="hp-v3-brand-meta"><span class="hp-v3-brand-meta-name">ILVE</span><span class="hp-v3-brand-meta-segment">IT · PREMIUM</span></div></div>
+      <div class="hp-v3-brand-card"><div class="hp-v3-brand-logo"><span class="hp-v3-brand-logo-text hp-v3-logo-schulthess">Schulthess</span></div><div class="hp-v3-brand-meta"><span class="hp-v3-brand-meta-name">Schulthess</span><span class="hp-v3-brand-meta-segment">CH · PREMIUM</span></div></div>
+      <div class="hp-v3-brand-card"><div class="hp-v3-brand-logo"><span class="hp-v3-brand-logo-text hp-v3-logo-sks">SKS</span></div><div class="hp-v3-brand-meta"><span class="hp-v3-brand-meta-name">SKS</span><span class="hp-v3-brand-meta-segment">Signature Kitchen Suite</span></div></div>
+    </div>
+  </div>
+</hp-v3-section>
+
+<!-- PROCESS -->
+<hp-v3-section class="hp-v3-section hp-v3-section-stone" id="process">
+  <div class="hp-v3-container" style="padding:0">
+    <div class="hp-v3-section-head">
+      <div>
+        <div class="hp-v3-eyebrow">№ 03  Процесс</div>
+        <h2>От заявки до выплаты —<br>четыре шага</h2>
+      </div>
+      <p>Прозрачный путь без ожиданий. От запроса КП до перевода вознаграждения — обычно 7–14 дней.</p>
+    </div>
+    <div class="hp-v3-process-grid">
+      <div class="hp-v3-process-card">
+        <div class="hp-v3-process-head"><div class="hp-v3-process-num">01</div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z M14 2v6h6 M16 13H8 M16 17H8 M10 9H8"/></svg></div>
+        <div><h3>Регистрация</h3><p>Заявка в один клик. Подключение бесплатно, без обязательств по объёмам.</p></div>
+      </div>
+      <div class="hp-v3-process-card">
+        <div class="hp-v3-process-head"><div class="hp-v3-process-num">02</div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L9.5 9.5 2 12l7.5 2.5L12 22l2.5-7.5L22 12l-7.5-2.5L12 2z"/></svg></div>
+        <div><h3>Запрос КП</h3><p>Опишите проект — подберём технику в нескольких вариантах с актуальным наличием.</p></div>
+      </div>
+      <div class="hp-v3-process-card">
+        <div class="hp-v3-process-head"><div class="hp-v3-process-num">03</div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1z M16 8h4l3 3v5h-7V8z M5.5 21a2.5 2.5 0 100-5 2.5 2.5 0 000 5z M18.5 21a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"/></svg></div>
+        <div><h3>Заказ и доставка</h3><p>Согласуйте с заказчиком, оформите заказ. Мы доставим — прозрачно по ценам и срокам.</p></div>
+      </div>
+      <div class="hp-v3-process-card hp-v3-is-dark">
+        <div class="hp-v3-process-head"><div class="hp-v3-process-num">04</div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12V8H6a2 2 0 01-2-2c0-1.1.9-2 2-2h12v4 M4 6v12c0 1.1.9 2 2 2h14v-4 M18 12a2 2 0 000 4h4v-4h-4z"/></svg></div>
+        <div><h3>Выплата</h3><p>Вознаграждение на счёт после приёмки. Всё отслеживается в личном кабинете.</p></div>
+      </div>
+    </div>
+  </div>
+</hp-v3-section>
+
+<!-- CASE STUDY -->
+<hp-v3-section class="hp-v3-section" id="case">
+  <div class="hp-v3-container" style="padding:0">
+    <div class="hp-v3-case-head">
+      <div class="hp-v3-eyebrow">№ 04  Реальный кейс</div>
+      <h2>Как дизайнер собрал кухню<br>320 м² из трёх брендов<span class="hp-v3-muted">одной заявкой за 4 дня.</span></h2>
+    </div>
+    <div class="hp-v3-case-compare">
+      <div class="hp-v3-case-col hp-v3-before">
+        <div class="hp-v3-case-col-head">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18 M6 6l12 12"/></svg>
+          Обычная схема
+        </div>
+        <h3>3 поставщика</h3>
+        <p>Дизайнер обходит Homeier, HOMETEK, Graude отдельно. Три визита, три менеджера, три отдельных КП, три договора. На согласование уходит 6 недель.</p>
+        <div class="hp-v3-case-stats">
+          <div class="hp-v3-case-stat"><div class="hp-v3-case-stat-val">6 недель</div><div class="hp-v3-case-stat-lbl">координации</div></div>
+          <div class="hp-v3-case-stat"><div class="hp-v3-case-stat-val">3 КП</div><div class="hp-v3-case-stat-lbl">отдельно</div></div>
+          <div class="hp-v3-case-stat"><div class="hp-v3-case-stat-val">3 доставки</div><div class="hp-v3-case-stat-lbl">в разные дни</div></div>
+        </div>
+      </div>
+      <div class="hp-v3-case-col hp-v3-after">
+        <div class="hp-v3-case-col-head">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+          С Home Project
+        </div>
+        <h3>1 партнёр</h3>
+        <p>Один менеджер, одно КП с V-ZUG + BORA + Fhiaba в одном документе. Один договор, одна доставка, одна точка ответственности. От запроса до отгрузки — 4 дня.</p>
+        <div class="hp-v3-case-stats">
+          <div class="hp-v3-case-stat"><div class="hp-v3-case-stat-val">4 дня</div><div class="hp-v3-case-stat-lbl">от КП до отгрузки</div></div>
+          <div class="hp-v3-case-stat"><div class="hp-v3-case-stat-val">1 КП</div><div class="hp-v3-case-stat-lbl">на всё</div></div>
+          <div class="hp-v3-case-stat"><div class="hp-v3-case-stat-val">1 доставка</div><div class="hp-v3-case-stat-lbl">один день</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="hp-v3-case-img">
+      <div class="hp-v3-case-img-bottom">
+        <div class="hp-v3-case-quote">
+          <p>«Один КП, один заказ, одна доставка — 6 недель координации свернулись в 4 дня. Всё оборудование приехало в один день — ничего не пришлось согласовывать дважды.»</p>
+          <div class="hp-v3-case-quote-author">А. Щусева · Партнёр бюро Shchusev Architects</div>
+        </div>
+        <div class="hp-v3-case-meta">
+          <div class="hp-v3-case-meta-title">320 м² · Патриаршие</div>
+          <div class="hp-v3-case-meta-sub">16 единиц техники</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</hp-v3-section>
+
+<!-- DARK CALLOUT -->
+<div class="hp-v3-dark-wrap">
+  <div class="hp-v3-container" style="padding:0">
+    <div class="hp-v3-dark-card">
+      <div>
+        <div class="hp-v3-eyebrow">№ 05  Партнёрам</div>
+        <h2>Приведите коллегу —<br>получите бонус.</h2>
+        <p>Рекомендуйте Home Project другим дизайнерам и архитекторам. Первый заказ приведённого коллеги — дополнительное вознаграждение для вас обоих.</p>
+      </div>
+      <div>
+        <div class="hp-v3-dark-big">+10%</div>
+        <div class="hp-v3-dark-big-label">К вашему бонусу с первого заказа коллеги</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STUDIOS -->
+<hp-v3-section class="hp-v3-section hp-v3-section-stone">
+  <div class="hp-v3-container" style="padding:0">
+    <div class="hp-v3-section-head">
+      <div>
+        <div class="hp-v3-eyebrow">№ 06  Для студий</div>
+        <h2>Специальные условия<br>для вашего шоурума</h2>
+      </div>
+      <p>Оборудуйте экспозицию по себестоимости. Получите приоритет в актуальном наличии.</p>
+    </div>
+    <div class="hp-v3-studios-grid">
+      <div class="hp-v3-studio-card">
+        <div class="hp-v3-studio-head"><span class="hp-v3-studio-eyebrow">01 / SHOWROOM</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l2-5h14l2 5M3 9v11h18V9M3 9h18M10 13h4"/></svg></div>
+        <h3>Выставочные образцы</h3>
+        <p>Получите технику Graude для шоурума на специальных условиях. Стирка + сушка — отличный дизайн и доступная цена для вашей экспозиции.</p>
+      </div>
+      <div class="hp-v3-studio-card">
+        <div class="hp-v3-studio-head"><span class="hp-v3-studio-eyebrow">02 / REAL-TIME</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <h3>Остатки в реальном времени</h3>
+        <p>Актуальное наличие на складе онлайн. Видите всё сами и сразу формируете предложение для клиента — без звонков менеджеру.</p>
+      </div>
+    </div>
+  </div>
+</hp-v3-section>
+
+<!-- FAQ -->
+<hp-v3-section class="hp-v3-section" id="faq">
+  <div class="hp-v3-container" style="padding:0;max-width:960px">
+    <div class="hp-v3-section-head" style="grid-template-columns:1fr;margin-bottom:56px">
+      <div>
+        <div class="hp-v3-eyebrow">№ 07  FAQ</div>
+        <h2>Частые вопросы</h2>
+      </div>
+    </div>
+    <div class="hp-v3-faq-list">
+      <div class="hp-v3-faq-item hp-v3-open">
+        <div class="hp-v3-faq-q" onclick="this.parentElement.classList.toggle('hp-v3-open')">
+          <h3>Нужен ли минимальный объём заказов?</h3>
+          <div class="hp-v3-faq-sign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div>
+        </div>
+        <div class="hp-v3-faq-a"><p>Нет. Партнёрские условия доступны с первого заказа. Никаких ограничений по объёму — даже если это один встроенный холодильник.</p></div>
+      </div>
+      <div class="hp-v3-faq-item">
+        <div class="hp-v3-faq-q" onclick="this.parentElement.classList.toggle('hp-v3-open')">
+          <h3>Как быстро готовится коммерческое предложение?</h3>
+          <div class="hp-v3-faq-sign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div>
+        </div>
+        <div class="hp-v3-faq-a"><p>Мы стремимся к минутам, не дням. КП включает актуальное наличие, сроки и несколько ценовых вариантов.</p></div>
+      </div>
+      <div class="hp-v3-faq-item">
+        <div class="hp-v3-faq-q" onclick="this.parentElement.classList.toggle('hp-v3-open')">
+          <h3>Можно ли добавить в КП свои позиции?</h3>
+          <div class="hp-v3-faq-sign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div>
+        </div>
+        <div class="hp-v3-faq-a"><p>Да. Дополните наше предложение своими позициями, чтобы заказчик получил полную комплектацию в одном документе.</p></div>
+      </div>
+      <div class="hp-v3-faq-item">
+        <div class="hp-v3-faq-q" onclick="this.parentElement.classList.toggle('hp-v3-open')">
+          <h3>Как происходит выплата вознаграждения?</h3>
+          <div class="hp-v3-faq-sign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div>
+        </div>
+        <div class="hp-v3-faq-a"><p>Безналичный перевод после исполнения обязательств. Весь процесс прозрачно отслеживается в личном кабинете.</p></div>
+      </div>
+      <div class="hp-v3-faq-item">
+        <div class="hp-v3-faq-q" onclick="this.parentElement.classList.toggle('hp-v3-open')">
+          <h3>Могу ли я посетить шоурум с клиентом?</h3>
+          <div class="hp-v3-faq-sign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div>
+        </div>
+        <div class="hp-v3-faq-a"><p>Да. Мы организуем визит в шоурумы поставщиков. Возможны индивидуальные презентации для вас и ваших клиентов.</p></div>
+      </div>
+    </div>
+  </div>
+</hp-v3-section>
+
+<!-- FINAL CTA -->
+<hp-v3-section class="hp-v3-final-cta" id="cta">
+  <div class="hp-v3-container" style="padding:0">
+    <div class="hp-v3-cta-card">
+      <div>
+        <div class="hp-v3-eyebrow">№ 08  Контакт</div>
+        <h2>Начните сотрудничество<br>сегодня.</h2>
+        <p>Ответим в течение часа. Подключим к программе в тот же день. Минимальных обязательств — нет.</p>
+        <div class="hp-v3-cta-btns">
+          <a href="https://wa.me/79363148636" class="hp-v3-btn hp-v3-btn-primary hp-v3-btn-big">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+            WhatsApp
+          </a>
+          <a href="#contact" class="hp-v3-btn hp-v3-btn-ghost hp-v3-btn-big">
+            Оставить заявку
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="hp-v3-cta-contacts">
+        <div class="hp-v3-cta-contact">
+          <div class="hp-v3-cta-contact-label">Телефон</div>
+          <a href="tel:+79363148636" class="hp-v3-cta-contact-value">+7 936 314 86 36</a>
+        </div>
+        <div class="hp-v3-cta-contact">
+          <div class="hp-v3-cta-contact-label">Email</div>
+          <a href="mailto:info@homeproject.online" class="hp-v3-cta-contact-value hp-v3-sm">info@homeproject.online</a>
+        </div>
+        <div class="hp-v3-cta-contact">
+          <div class="hp-v3-cta-contact-label">Шоурум</div>
+          <div class="hp-v3-cta-contact-value hp-v3-sm">Москва · ул. Усачёва, 35с1</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</hp-v3-section>
+
+<!-- FOOTER -->
+<hp-v3-footer class="hp-v3-footer">
+  <div class="hp-v3-footer-left">
+    <span class="hp-v3-footer-brand">Home Project</span>
+    <span class="hp-v3-footer-copy">© 2026 · Дистрибуция премиальной встраиваемой техники</span>
+  </div>
+  <div class="hp-v3-footer-right">
+    <a href="#">Оферта</a>
+    <a href="#">Реквизиты</a>
+    <a href="#">Политика</a>
+    <a href="https://t.me/homeproject_online">Telegram</a>
+  </div>
+</hp-v3-footer>
+
+</div>
